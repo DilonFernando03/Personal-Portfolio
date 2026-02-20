@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilon Fernando - Software Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .nav-links .dropdown {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: #ffffff;
+        }
+
+        /* Main Container - Split Layout */
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+            margin-top: 70px;
+        }
+
+        /* Left Side - Hero Section */
+        .hero-section {
+            flex: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 3rem;
+            background: #1a1a1a;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 2px;
+            background: #ffffff;
+            margin-bottom: 2rem;
+        }
+
+        .hero-photo-container {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .hero-photo {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s ease;
+            object-fit: contain;
+        }
+
+        .hero-photo:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-text-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .scroll-button {
+            position: absolute;
+            bottom: 3rem;
+            left: 3rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.3s, background 0.3s;
+            z-index: 10;
+        }
+
+        .scroll-button:hover {
+            transform: translateY(-5px);
+            background: #2563eb;
+        }
+
+        /* Right Sidebar */
+        .sidebar {
+            flex: 0.8;
+            background: #1a1a1a;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-section {
+            padding: 2rem 0;
+        }
+
+        .sidebar-section h2 {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+        }
+
+        .sidebar-section p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: gap 0.3s, opacity 0.3s;
+        }
+
+        .cta-button:hover {
+            gap: 1rem;
+            opacity: 0.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Additional Sections (Hidden by default, shown on scroll) */
+        .content-section {
+            display: none;
+            padding: 5rem 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #3b82f6;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid #1a1a1a;
+        }
+
+        .timeline-item h3 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .company {
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .timeline-item .date {
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .timeline-item li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+
+        .project-card h3 {
+            color: #3b82f6;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card .date {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .project-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+        }
+
+        .project-card a {
+            color: #3b82f6;
+            text-decoration: underline;
+            word-break: break-all;
+            display: inline-block;
+            min-height: 44px;
+            padding: 0.25rem 0;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-category h3 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #3b82f6;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+            background: #2563eb;
+        }
+
+        /* Mobile Menu Styles */
+        .nav-links.mobile-active {
+            display: flex;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.98);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            padding: 2rem;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .menu-toggle span {
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-photo {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .scroll-button {
+                bottom: 2rem;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+                position: relative;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .hero-section {
+                padding: 2rem 1rem;
+                min-height: calc(100vh - 70px);
+            }
+
+            .hero-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .hero-photo {
+                max-width: 250px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+                line-height: 1.3;
+                margin-bottom: 1rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 2rem;
+            }
+
+            .hero-line {
+                margin: 0 auto 1.5rem;
+            }
+
+            .sidebar {
+                padding: 2rem 1rem;
+                gap: 2rem;
+            }
+
+            .sidebar-section {
+                padding: 1.5rem 0;
+            }
+
+            .sidebar-section h2 {
+                font-size: 0.9rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .sidebar-section p {
+                font-size: 0.9rem;
+                line-height: 1.6;
+                margin-bottom: 1rem;
+            }
+
+            .social-icons {
+                gap: 1rem;
+            }
+
+            .social-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                font-size: 0.85rem;
+                padding: 0.5rem 0;
+            }
+
+            .content-section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item {
+                padding-left: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .timeline-item h3 {
+                font-size: 1.2rem;
+            }
+
+            .timeline-item .company {
+                font-size: 1rem;
+            }
+
+            .timeline-item .date {
+                font-size: 0.85rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .project-card {
+                padding: 1.5rem;
+            }
+
+            .project-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .skill-category {
+                padding: 1.5rem;
+            }
+
+            .scroll-button {
+                width: 44px;
+                height: 44px;
+                bottom: 1.5rem;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .logo-icon {
+                font-size: 1.2rem;
+            }
+
+            .hero-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .hero-photo {
+                max-width: 200px;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .sidebar {
+                padding: 1.5rem 1rem;
+            }
+
+            .content-section {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .timeline-item h3 {
+                font-size: 1.1rem;
+            }
+
+            .project-card {
+                padding: 1.25rem;
+            }
+
+            .project-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .skill-tag {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            /* Ensure touch targets are at least 44x44px */
+            .nav-links.mobile-active a {
+                padding: 0.75rem 0;
+                font-size: 1rem;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            /* Contact section mobile improvements */
+            #contact div[style*="display: flex"] {
+                flex-direction: column;
+                gap: 1rem !important;
+            }
+
+            #contact a {
+                font-size: 1rem !important;
+                padding: 0.5rem;
+                display: inline-block;
+                min-height: 44px;
+            }
+        }
+
+        /* Landscape mobile orientation */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .hero-section {
+                min-height: auto;
+                padding: 2rem 1rem;
+            }
+
+            .hero-content {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+
+            .hero-photo {
+                max-width: 180px;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span>Dilon Fernando</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Main Container - Split Layout -->
+    <div class="main-container">
+        <!-- Left Side - Hero Section -->
+        <div class="hero-section" id="home">
+            <div class="hero-content">
+                <div class="hero-photo-container">
+                    <img src="Professional Me no BG.png" alt="Dilon Fernando" class="hero-photo">
+                </div>
+                <div class="hero-text-content">
+                    <div class="hero-line"></div>
+                    <h1 class="hero-title">I'm Dilon, a Software Engineer</h1>
+                    <p class="hero-subtitle">
+                        Computer Science Graduate from the University of Derby with a strong foundation in software development and quality assurance. Experienced in testing applications and working with cloud technologies. Proficient in various programming languages and testing methodologies, eager to apply technical skills in ensuring robust, scalable solutions.
+                    </p>
+                </div>
+            </div>
+            <button class="scroll-button" onclick="scrollToContent()">↓</button>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h2>ABOUT ME</h2>
+                <p>
+                    Fresh Computer Science graduate with First Class Honours from the University of Derby. Passionate about building scalable software solutions and expanding expertise in automated testing frameworks and continuous integration platforms.
+                </p>
+                <a href="#about" class="cta-button" onclick="showSection('about')">
+                    LEARN MORE →
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>MY WORK</h2>
+                <p>
+                    Explore my portfolio of projects including Food Saving Application, F1 Driver Data Dashboard, Car Insurance Claim Dashboard, Newsletter Generator, and AI FPS Game. Each project showcases different aspects of full-stack development and problem-solving.
+                </p>
+                <a href="#portfolio" class="cta-button" onclick="showSection('portfolio')">
+                    BROWSE PORTFOLIO →
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>FOLLOW ME</h2>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" target="_blank" title="LinkedIn" onclick="event.preventDefault();">in</a>
+                    <a href="#" class="social-icon" target="_blank" title="GitHub" onclick="event.preventDefault();">⚡</a>
+                    <a href="#" class="social-icon" target="_blank" title="Twitter" onclick="event.preventDefault();">🐦</a>
+                    <a href="mailto:dilonfernando9503@gmail.com" class="social-icon" title="Email">✉</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Content Sections -->
+    <div class="content-section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.8); margin-bottom: 2rem;">
+                Computer Science Graduate from the University of Derby with a strong foundation in software development and quality assurance. Experienced in testing applications and working with cloud technologies throughout my undergraduate course. Proficient in various programming languages and testing methodologies, I am eager to apply my technical skills in ensuring robust, scalable solutions while expanding my expertise in automated testing frameworks and continuous integration platforms.
+            </p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Bachelor of Computer Science (Hons)</h3>
+                    <div class="company">University of Derby</div>
+                    <div class="date">September 2022 - July 2025 | Derby, United Kingdom</div>
+                    <div style="margin-top: 1rem; font-weight: 600; color: #3b82f6;">Grade: First Class</div>
+                    <ul style="margin-top: 1rem;">
+                        <li>Relevant Modules: Databases, Programming, Data Mining and Foundations of AI, Computational Mathematics, Graphics, Application Development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="portfolio">
+        <h2 class="section-title">Project Highlights</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>F1 Driver Data Dashboard</h3>
+                <div class="date">September 2024 - May 2025</div>
+                <ul>
+                    <li>Created an F1 Driver Dashboard with race-specific visualizations using Chart/Plotly.js for dynamic performance analysis.</li>
+                    <li>Developed a robust machine learning model predicting the top 3 drivers for upcoming races based on parameters like track history, driver form, and weather, leveraging advanced data preprocessing techniques.</li>
+                    <li>Built a full-stack solution with a React front end and Node.js back end, ensuring seamless data flow and user interaction for informed decision-making.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>Food Saving Application</h3>
+                <div class="date">September 2025 - Present</div>
+                <ul>
+                    <li>Developed a full-stack web application to reduce food waste by connecting users with surplus food, deployed at <a href="https://www.foodsaverr.com" target="_blank" style="color: #3b82f6; text-decoration: underline;">www.foodsaverr.com</a>.</li>
+                    <li>Built a responsive front-end with an intuitive user interface for food listing and discovery, enabling seamless user interactions.</li>
+                    <li>Implemented a robust back-end with RESTful API endpoints for food item management and user interactions, ensuring scalable and efficient data handling.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>Car Insurance Claim Dashboard</h3>
+                <div class="date">March 2024 - June 2024</div>
+                <ul>
+                    <li>Developed a dashboard enabling clients to manage driver records by adding, editing, and deleting drivers and vehicles.</li>
+                    <li>Implemented SQL database to ensure seamless updates, with cascading deletions that maintain data consistency.</li>
+                    <li>Designed an intuitive UI for record management, providing clients with interactive visualizations and workflows.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>Newsletter Generator</h3>
+                <div class="date">September 2023 - January 2024</div>
+                <ul>
+                    <li>Developed a web app enabling users to generate newsletters using keywords, leveraging GPT API for content creation.</li>
+                    <li>Integrated AWS services like DynamoDB for prompt storage and S3 for downloading newsletters, for reliable data handling.</li>
+                    <li>Delivered a seamless user experience with real-time content display in a separate windowpane.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>AI FPS Game</h3>
+                <div class="date">March 2022 - June 2022</div>
+                <ul>
+                    <li>Designed a dynamic FPS game with immersive game-play, featuring AI-powered enemies that intelligently track the player.</li>
+                    <li>Integrated advanced AI mechanics to create adaptive enemy behaviors, enhancing game's complexity and engagement.</li>
+                    <li>Utilized Unity's powerful tools to craft an interactive environment with smooth UX and responsive AI interactions.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Computation Mathematics Lab Support Ambassador</h3>
+                <div class="company">University of Derby</div>
+                <div class="date">September 2023 - May 2025 | Derby, United Kingdom</div>
+                <ul>
+                    <li>Facilitated interactive tutorials by simplifying complex mathematical concepts, resulting in improved student performance.</li>
+                    <li>Prepared high-quality training materials, ensuring clarity and accuracy to enhance learning outcomes.</li>
+                    <li>Hosted conferences, educating college students on applying mathematical concepts to solve real-world problems.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Software Developer Intern</h3>
+                <div class="company">University of Derby</div>
+                <div class="date">May 2023 - September 2023 | Derby, United Kingdom</div>
+                <ul>
+                    <li>Managed the complete software development lifecycle, from testing to deployment, ensuring seamless project delivery.</li>
+                    <li>Partnered with clients to collect and evaluate project requirements, facilitating efficient project execution.</li>
+                    <li>Conducted thorough debugging and maintenance to optimize software performance and enhance user experience.</li>
+                    <li>Designed and developed an educational multiplayer game aimed at educating and engaging youth on sustainability topics.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Admin</h3>
+                <div class="company">Turk Heavy Transport</div>
+                <div class="date">January 2022 - March 2022 | Manama, Bahrain</div>
+                <ul>
+                    <li>Managed attendance reports, overtime sheets, oil service records, job cards, and work orders for new projects.</li>
+                    <li>Developed Excel programs using macros to automate manual processes, enhancing operational efficiency and saving time.</li>
+                    <li>Trained junior developers on Excel fundamentals through comprehensive sessions and intuitive demos, improving their skills and productivity.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.8);">
+                I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology!
+            </p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <a href="mailto:dilonfernando9503@gmail.com" style="color: #3b82f6; text-decoration: none; font-size: 1.1rem;">
+                    📧 dilonfernando9503@gmail.com
+                </a>
+                <a href="tel:+447762844613" style="color: #3b82f6; text-decoration: none; font-size: 1.1rem;">
+                    📱 +44 7762 844613
+                </a>
+            </div>
+            <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">
+                📍 Derby, United Kingdom DE22 3BD
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('mobile-active');
+            });
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('mobile-active');
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('mobile-active');
+                }
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href === '#home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    hideAllSections();
+                } else {
+                    showSection(href.substring(1));
+                }
+            });
+        });
+
+        function showSection(sectionId) {
+            // Hide all sections
+            hideAllSections();
+            
+            // Show the requested section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.add('active');
+                setTimeout(() => {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        function hideAllSections() {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+
+        function scrollToContent() {
+            showSection('about');
+        }
+
+        // Handle sidebar CTA buttons
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href) {
+                    showSection(href.substring(1));
+                }
+            });
+        });
+
+        // Handle window resize to close mobile menu on desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('mobile-active');
+            }
+        });
+    </script>
+</body>
+</html>
